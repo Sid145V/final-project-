@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Medical Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // Enable dark mode
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0f9d92',
+              'primary-dark': '#0b786e',
+              accent: '#ff6b6b',
+              gold: '#f4b400',
+              
+              // Light Theme
+              'bg-light': '#f7fbfb',
+              'card-light': 'rgba(255, 255, 255, 0.6)',
+              'text-light': '#061223',
+              'text-muted-light': '#5a6474',
+
+              // Dark Theme
+              'bg-dark': '#0a101a',
+              'card-dark': 'rgba(17, 27, 43, 0.5)',
+              'text-dark': '#e2e8f0',
+              'text-muted-dark': '#8a94a2',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Poppins', 'sans-serif'],
+            },
+            borderRadius: {
+              '2xl': '1rem',
+            },
+            boxShadow: {
+              'lg': '0 8px 30px rgba(6, 20, 30, 0.06)',
+              'xl': '0 20px 40px rgba(6, 20, 30, 0.12)',
+              'inner': 'inset 0 2px 4px 0 rgba(0,0,0,0.05)',
+            },
+            backdropBlur: {
+              'xl': '16px',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        --bg: #f7fbfb;
+        --text: #061223;
+        --text-muted: #5a6474;
+        --card-bg: rgba(255, 255, 255, 0.6);
+        --border-color: rgba(255, 255, 255, 0.2);
+
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', sans-serif;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      html.dark body {
+        --bg: #0a101a;
+        --text: #e2e8f0;
+        --text-muted: #8a94a2;
+        --card-bg: rgba(17, 27, 43, 0.5);
+        --border-color: rgba(255, 255, 255, 0.08);
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWCg4NGRkZHR0d6enqrq6uZmZmbm5vPz8/S0tLHx8fx8fHh4eHi4uKtra2np6e6urqzs7OysrK0tLSvr6/d3d3FxcXIyMgAbK/JAAAEX0lEQVR42r26W5qkMAyGAaIKo4iI7v//7o7d2fKENsgOFs79AV5uIe430qffBHEV1u44b1x9P2xcm/m3d9w//+t3Vb3w2cN2b92u67d/Uub8e3Darna1/a+rd1a/a/2u7try1v2ufmP7t27X9T+2/a/t/2f7v7v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v//AAAAAElFTkSuQmCC'), 
+          linear-gradient(180deg, hsl(175, 50%, 96%), var(--bg) 30%);
+        z-index: -1;
+      }
+      html.dark body::before {
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWCg4NGRkZHR0d6enqrq6uZmZmbm5vPz8/S0tLHx8fx8fHh4eHi4uKtra2np6e6urqzs7OysrK0tLSvr6/d3d3FxcXIyMgAbK/JAAAEX0lEQVR42r26W5qkMAyGAaIKo4iI7v//7o7d2fKENsgOFs79AV5uIe430qffBHEV1u44b1x9P2xcm/m3d9w//+t3Vb3w2cN2b92u67d/Uub8e3Darna1/a+rd1a/a/2u7try1v2ufmP7t27X9T+2/a/t/2f7v7v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v7v3v7v+v7v/v//AAAAAElFTkSuQmCC'),
+          linear-gradient(180deg, hsl(175, 78%, 8%), var(--bg) 40%);
+        opacity: 0.6;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #bdc5d1;
+        border-radius: 4px;
+      }
+      html.dark ::-webkit-scrollbar-thumb {
+        background: #4a5568;
+      }
+      :focus-visible {
+        outline: 2px solid #ff6b6b;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .glass-card {
+        background-color: var(--card-bg);
+        @apply backdrop-blur-xl border rounded-2xl;
+        border-color: var(--border-color);
+        transition: background-color 0.3s, border-color 0.3s;
+      }
+      .btn-primary {
+         @apply inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-white shadow-lg transition-all transform duration-300 ease-out;
+         background: linear-gradient(90deg, #0f9d92, #0b786e);
+         box-shadow: 0 4px 15px rgba(15, 157, 146, 0.2), 0 1px 3px rgba(15, 157, 146, 0.1);
+      }
+      .btn-primary:hover:not(:disabled) {
+        @apply scale-105 shadow-xl;
+        box-shadow: 0 8px 25px rgba(15, 157, 146, 0.25), 0 2px 5px rgba(15, 157, 146, 0.15);
+        transform: translateY(-2px);
+      }
+      .btn-primary:active:not(:disabled) {
+        @apply scale-95;
+      }
+      .btn-secondary {
+         @apply px-6 py-3 rounded-full font-bold border-2 border-primary text-primary hover:bg-primary/10 transition-colors duration-300;
+      }
+      .modal-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .modal-scroll::-webkit-scrollbar-thumb {
+        background-color: rgba(15,157,146,0.4);
+        border-radius: 8px;
+      }
+      html.dark .modal-scroll::-webkit-scrollbar-thumb {
+         background-color: rgba(15,157,146,0.6);
+      }
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^11.3.19",
+    "three": "https://aistudiocdn.com/three@^0.181.0",
+    "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.4.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
